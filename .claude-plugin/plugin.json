@@ -1,0 +1,13 @@
+{
+  "name": "squat",
+  "version": "0.56.3",
+  "description": "Recruit a squad of persona-based testers to run UAT and qualitative research rounds on your product, and get structured, reviewable findings.",
+  "author": {
+    "name": "Elucidate Ventures LLC"
+  },
+  "homepage": "https://www.squat.pro",
+  "displayName": "SQUAT",
+  "icon": "assets/squat-icon.png",
+  "privacyPolicyUrl": "https://www.squat.pro/privacy",
+  "repository": "https://github.com/ElucidateDigital/SQUAT-Plugin"
+}

@@ -1,0 +1,25 @@
+{
+  "name": "squat",
+  "owner": {
+    "name": "Elucidate Ventures LLC"
+  },
+  "plugins": [
+    {
+      "name": "squat",
+      "displayName": "SQUAT",
+      "source": "./",
+      "description": "Recruit a squad of persona-based testers to run UAT and qualitative research rounds on your product, and get structured, reviewable findings.",
+      "homepage": "https://www.squat.pro",
+      "repository": "https://github.com/ElucidateDigital/SQUAT-Plugin",
+      "license": "UNLICENSED",
+      "category": "Testing",
+      "keywords": [
+        "uat",
+        "user-testing",
+        "research",
+        "personas",
+        "qa"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "name": "squat",
+  "version": "0.56.3",
+  "description": "Recruit a squad of persona-based testers to run UAT and qualitative research rounds on your product, and get structured, reviewable findings.",
+  "homepage": "https://www.squat.pro",
+  "author": {
+    "name": "Elucidate Ventures LLC"
+  },
+  "displayName": "SQUAT",
+  "shortDescription": "Simulated product testing",
+  "category": "Developer Tools",
+  "capabilities": [
+    "uat",
+    "user-research",
+    "personas",
+    "qa",
+    "testing",
+    "user-simulation"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "websiteURL": "https://www.squat.pro",
+  "build": "20261222.3",
+  "interface": {
+    "displayName": "SQUAT",
+    "shortDescription": "UAT and qualitative research",
+    "longDescription": "SQUAT recruits a squad of persona-based testers to run UAT and qualitative research rounds on your product, then returns structured, reviewable findings. Connect your SQUAT account to set up workspaces, recruit personas, run rounds and review results.",
+    "developerName": "Elucidate Ventures LLC",
+    "category": "Developer Tools",
+    "capabilities": [
+      "uat",
+      "user-research",
+      "personas",
+      "qa",
+      "testing",
+      "user-simulation"
+    ],
+    "websiteURL": "https://www.squat.pro",
+    "supportURL": "https://www.squat.pro/support",
+    "privacyPolicyURL": "https://www.squat.pro/privacy",
+    "termsOfServiceURL": "https://www.squat.pro/terms",
+    "defaultPrompt": [
+      "Show my SQUAT workspaces and what I can do next."
+    ],
+    "composerIcon": "./assets/squat-icon.png",
+    "logo": "./assets/squat-icon.png"
+  }
+}

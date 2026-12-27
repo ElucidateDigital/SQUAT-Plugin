@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.squat.pro/schemas/squat-project-migration.v1.schema.json",
+  "title": "SQUAT Project Migration Reference Manifest v1",
+  "description": "A bounded, non-secret reference manifest for reviewing a portable project migration. It contains mappings and round inventory only; source files, credentials, transcripts, and artifact bytes stay in the reviewed local package.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "export", "project", "personas", "scenarios", "rounds"],
+  "properties": {
+    "format": { "const": "squat-project-migration@1" },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceSystem", "packageId", "exportedAt", "recordCounts"],
+      "properties": {
+        "sourceSystem": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "packageId": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "exportedAt": { "type": "string", "format": "date-time" },
+        "sourceSchemaVersion": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "recordCounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["personas", "scenarios", "frameworks", "rounds"],
+          "properties": {
+            "personas": { "type": "integer", "minimum": 0, "maximum": 50 },
+            "scenarios": { "type": "integer", "minimum": 0, "maximum": 150 },
+            "frameworks": { "type": "integer", "minimum": 0, "maximum": 20 },
+            "rounds": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "artifacts": { "type": "integer", "minimum": 0, "maximum": 10000 }
+          }
+        }
+      }
+    },
+    "project": { "$ref": "#/$defs/referenceMap" },
+    "personas": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/referenceMap" } },
+    "scenarios": { "type": "array", "maxItems": 150, "items": { "$ref": "#/$defs/referenceMap" } },
+    "frameworks": { "type": "array", "maxItems": 20, "items": { "$ref": "#/$defs/referenceMap" } },
+    "rounds": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/round" } }
+  },
+  "$defs": {
+    "referenceMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceId", "targetId"],
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    },
+    "round": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceRoundId", "startedAt", "completedAt", "personaSourceIds", "scenarioSourceIds", "resultCount"],
+      "properties": {
+        "sourceRoundId": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "personaSourceIds": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 240 } },
+        "scenarioSourceIds": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "type": "string", "minLength": 1, "maxLength": 240 } },
+        "frameworkSourceId": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "resultCount": { "type": "integer", "minimum": 1, "maximum": 10000 }
+      }
+    }
+  }
+}

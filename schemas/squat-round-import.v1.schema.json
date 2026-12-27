@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.squat.pro/schemas/squat-round-import.v1.schema.json",
+  "title": "SQUAT Round Import Format v1",
+  "description": "One historical SQUAT round plus a format discriminator. See the public round-import guide for the full spec and note any inferred dates or status mappings explicitly.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "startedAt", "completedAt", "personaIds", "scenarioIds", "results"],
+  "properties": {
+    "format": {
+      "const": "squat-round-import@1",
+      "description": "Discriminator identifying this file as a SQUAT Round Import Format v1 document. Native tooling strips it before sending the record to the hosted service."
+    },
+    "startedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the round actually started, historically (ISO-8601). Must be a real, parseable date-time strictly in the past at import time."
+    },
+    "completedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the round actually finished, historically (ISO-8601). Must be a real, parseable date-time in the past at import time, and >= startedAt."
+    },
+    "personaIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "IDs of squad members (personas) involved in this round. Must already exist in the target SQUAT workspace."
+    },
+    "scenarioIds": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1,
+      "description": "IDs of scenarios exercised in this round. Must already exist in the target SQUAT workspace."
+    },
+    "projectId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional: the product-under-test this round belongs to."
+    },
+    "squadId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional: a named line-up this round was run against."
+    },
+    "frameworkId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional: the scoring/evaluation framework version this round used. Must already exist in the workspace if supplied."
+    },
+    "clientInfo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["platform", "model", "pluginVersion"],
+      "description": "Optional. What ran the round. Omit entirely rather than guessing; the server defaults to platform/model/pluginVersion all \"unknown\" when this object is absent.",
+      "properties": {
+        "platform": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "pluginVersion": { "type": "string", "minLength": 1 }
+      }
+    },
+    "mission": {
+      "description": "Optional. The operator's standing question for this round. Supply the ordinary semantic value; the server protects it before persistence."
+    },
+    "methodChoice": {
+      "description": "Operator-confirmed method used for this past round. Use a scored methodId from round_readiness_get approachGuidance.methodChoices. Use methodUnknown only if the operator truly does not know. A converter may omit this field in a draft, but the Server refuses the round until the operator confirms a choice.",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["methodId", "operatorConfirmed"],
+          "properties": {
+            "methodId": { "type": "string", "minLength": 1, "maxLength": 120 },
+            "operatorConfirmed": { "const": true },
+            "offeredMethodIds": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "maxItems": 20
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["methodUnknown", "operatorConfirmed"],
+          "properties": {
+            "methodUnknown": { "const": true },
+            "operatorConfirmed": { "const": true }
+          }
+        }
+      ]
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "description": "One entry per squad-member and scenario attempt. Each file represents one complete, already-finished round.",
+      "items": { "$ref": "#/$defs/result" }
+    }
+  },
+  "$defs": {
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["personaId", "scenarioId", "status"],
+      "properties": {
+        "personaId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Should be a member of the round's personaIds."
+        },
+        "scenarioId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Should be a member of the round's scenarioIds."
+        },
+        "status": {
+          "enum": ["pass", "fail", "blocked", "inconsistent"],
+          "description": "pass | fail | blocked | inconsistent. See the public round-import guide 'Mapping foreign statuses' for how to choose."
+        },
+        "failureClass": {
+          "enum": ["app", "test", "agent"],
+          "description": "Required when status is \"fail\"; optional when \"blocked\" (agent = the test setup caused the block); only agent is optional when \"inconsistent\" and every finding is explicitly a non-product harness/tester/evaluator error; app/test are forbidden on inconsistent and every class is forbidden on pass. Mixed product findings or unclear causes must not be hidden under result-wide agent. Preserve inconsistent status and immutable evidence. app = product itself broken/confusing. test = the scenario/persona definition was the problem. agent = the tester/harness erred (e.g. an unrelated auth/credential blocker)."
+        },
+        "evidence": {
+          "description": "Optional. Ordinary semantic supporting detail, passed through verbatim (preserve, don't summarize); the server protects it before persistence."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional free text. Use to record any inferred/approximated detail (dates, status mapping reasoning) explicitly — never let an inference read as if it were stated by the source."
+        },
+        "durationMs": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Optional. How long the attempt took, in milliseconds."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "status": { "const": "fail" } },
+            "required": ["status"]
+          },
+          "then": {
+            "required": ["failureClass"]
+          }
+        }
+      ]
+    }
+  }
+}

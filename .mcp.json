@@ -1,0 +1,6 @@
+{
+  "squat": {
+    "type": "http",
+    "url": "https://api.squat.pro/mcp"
+  }
+}
