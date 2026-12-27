@@ -1,13 +1,13 @@
 {
   "name": "squat",
-  "version": "0.56.3",
-  "description": "Recruit a squad of persona-based testers to run UAT and qualitative research rounds on your product, and get structured, reviewable findings.",
+  "version": "0.56.4",
+  "description": "AI helps you research and test. SQUAT keeps it on track. See what your simulated customers choose, where they get stuck, and why. Know before you hit go with SQUAT.™",
   "homepage": "https://www.squat.pro",
   "author": {
     "name": "Elucidate Ventures LLC"
   },
   "displayName": "SQUAT",
-  "shortDescription": "Simulated product testing",
+  "shortDescription": "Simulated testing & research",
   "category": "Developer Tools",
   "capabilities": [
     "uat",
@@ -20,11 +20,11 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "websiteURL": "https://www.squat.pro",
-  "build": "20261222.3",
+  "build": "20261227.1",
   "interface": {
     "displayName": "SQUAT",
-    "shortDescription": "UAT and qualitative research",
-    "longDescription": "SQUAT recruits a squad of persona-based testers to run UAT and qualitative research rounds on your product, then returns structured, reviewable findings. Connect your SQUAT account to set up workspaces, recruit personas, run rounds and review results.",
+    "shortDescription": "Simulated testing & research",
+    "longDescription": "AI helps you research and test. SQUAT keeps it on track.\n\nAsk your AI to research your customers or your product, and it will. SQUAT makes gathering research, product development, and testing consistent and reliable, without asking you to surrender your expertise, your judgment, or your pocketbook.\n\nBring what you know about your customers. SQUAT helps you build a squad of simulated customers from it, then run a scored test of a task or a moderated conversation about an idea.\n\n- Qualitative research: see what your simulated customers choose, and why, before you commit your time, resources, and reputation.\n- Product development: drive continuous product improvement with the reasons on the record.\n- User acceptance testing: let your simulated customers try it first, so you find problems in time to fix them.\n\nHow SQUAT keeps AI on track when it researches and tests:\n\n- Guided by method. SQUAT helps you fit the study to your question, and you choose before anything runs.\n- Run by process. The pass mark is set before the test. When you fix a problem, run another round and see how your personas respond.\n- Keeps AI on the rails. SQUAT checks the work as it runs. A study that doesn’t follow the methodology is flagged; you decide how to proceed.\n- Always on the record. What was tested, who reacted, the words behind each finding and the method used are all saved, so you can compare results over time and show your work.\n\nSquad members are simulated testers, not human research participants. SQUAT’s findings help you decide what to investigate next. They do not establish what real customers think or replace human research, professional testing or accessibility review.\n\nA SQUAT account is required.\n\nKnow before you hit go with SQUAT.™",
     "developerName": "Elucidate Ventures LLC",
     "category": "Developer Tools",
     "capabilities": [
@@ -40,7 +40,9 @@
     "privacyPolicyURL": "https://www.squat.pro/privacy",
     "termsOfServiceURL": "https://www.squat.pro/terms",
     "defaultPrompt": [
-      "Show my SQUAT workspaces and what I can do next."
+      "Show my SQUAT workspace and what I can do next.",
+      "Help me set up a usability test for my checkout.",
+      "Show what changed between my last two rounds."
     ],
     "composerIcon": "./assets/squat-icon.png",
     "logo": "./assets/squat-icon.png"

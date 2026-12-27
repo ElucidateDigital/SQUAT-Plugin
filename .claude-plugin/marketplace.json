@@ -1,5 +1,6 @@
 {
   "name": "squat",
+  "description": "The SQUAT plugin: simulated testing and research for Claude and ChatGPT.",
   "owner": {
     "name": "Elucidate Ventures LLC"
   },
@@ -8,7 +9,10 @@
       "name": "squat",
       "displayName": "SQUAT",
       "source": "./",
-      "description": "Recruit a squad of persona-based testers to run UAT and qualitative research rounds on your product, and get structured, reviewable findings.",
+      "description": "AI helps you research and test. SQUAT keeps it on track. See what your simulated customers choose, where they get stuck, and why. Know before you hit go with SQUAT.™",
+      "author": {
+        "name": "Elucidate Ventures LLC"
+      },
       "homepage": "https://www.squat.pro",
       "repository": "https://github.com/ElucidateDigital/SQUAT-Plugin",
       "license": "UNLICENSED",

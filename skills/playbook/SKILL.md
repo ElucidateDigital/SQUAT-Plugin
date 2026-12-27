@@ -2,8 +2,8 @@
 name: playbook
 description: SQUAT entry point for turning pasted evidence or a short interview into a staged research program.
 metadata:
-  version: "0.56.3"
-  build: "20261222.3"
+  version: "0.56.4"
+  build: "20261227.1"
 ---
 
 # SQUAT playbook

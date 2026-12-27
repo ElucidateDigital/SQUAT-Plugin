@@ -2,8 +2,8 @@
 name: maintain
 description: SQUAT entry point for workspace maintenance, retention, exports, and cleanup review.
 metadata:
-  version: "0.56.3"
-  build: "20261222.3"
+  version: "0.56.4"
+  build: "20261227.1"
 ---
 
 # Workspace maintenance

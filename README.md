@@ -3,32 +3,47 @@ SQUAT public client bundle
 Copyright ©2026 Elucidate Ventures LLC. All rights reserved.
 See NOTICE for the current distribution notice.
 -->
-# SQUAT — a squad of simulated testers for your product
+# SQUAT
+
+**AI helps you research and test. SQUAT keeps it on track.**
 
 **[www.squat.pro](https://www.squat.pro)**
 
-Anyone can have a working prototype in an afternoon now. What separates a
-prototype from a product is whether it survives contact with the people who use
-it, and finding that out has stayed expensive, slow and out of reach for small
-teams.
+Ask your AI, like ChatGPT and Claude, to research your customers or your
+product, and it will. But we all know that AI can give a different answer to the
+same question asked multiple times.
 
-SQUAT recruits a **squad** of simulated testers built from what you already know
-about your users: interviews, support threads, your own notes. Each squad member
-takes on a persona and works a scenario in your product in character. You see
-where they get stuck and what they expected instead. Scored UAT rounds track changes over time. Qualitative panels capture
-feedback without a score.
+SQUAT is designed to solve this problem. It makes gathering research, product
+development, and testing consistent and reliable, without asking you to
+surrender your expertise, your judgment, or your pocketbook.
 
-Squad members are AI simulations, not human research participants. Their
-findings help you decide what to look at next; they don't replace research with
-real customers.
+You recruit a **squad** of simulated customers, based on what you tell SQUAT
+about your real ones. Then you give your squad a mission. SQUAT records the
+dialogue and gives you a full report. Findings trace back to that record, so
+you've got the receipts.
 
-This repository is the **plugin** that adds SQUAT to your AI. Your workspace, your squad, the methodology, and your ledger all live in
-the SQUAT service; nothing about your product or your users is stored here.
+- **Guided by method.** A scored test of a task, or a moderated conversation
+  about an idea. SQUAT helps you fit the study to your question, and you choose
+  before anything runs.
+- **Run by process.** The pass mark is set before the test. Every test can
+  fail, so a pass means something.
+- **Keeps AI on the rails.** The work is run the same way every time, and SQUAT
+  checks it as it runs.
+- **Always on the record.** What was tested, who reacted, the words behind each
+  finding and the method used are all saved, so you can compare results over
+  time and show your work.
+
+SQUAT's findings help you decide what to investigate next. They do not establish
+what real customers think or replace human research, professional testing or
+accessibility review.
 
 ## Use the AI you already have
 
-SQUAT supports Claude and ChatGPT. Other MCP clients are available as-is. Your AI plan supplies the
-model. SQUAT supplies the squad, research method, workspace and ledger.
+This is the SQUAT plugin for Claude and ChatGPT. Your AI service does the
+thinking. SQUAT supplies your workspace, the methodology and the ledger.
+Nothing about your product or your customers is stored in this repository.
+
+Other MCP clients are available as-is.
 
 ## Install SQUAT
 
@@ -179,95 +194,26 @@ Good first requests include:
 - *"Set up my first SQUAT project and recruit a small squad."*
 - *"Use SQUAT to run a round on this product."*
 
-## Installable contents
+## Bring in your past work
 
-- `.claude-plugin/` and `.codex-plugin/` — host manifests;
-- `assets/squat-icon.png` — the light SQUAT icon used in supported plugin listings;
-- `.mcp.json` — the hosted HTTP connection;
-- `skills/` — one outline per SQUAT workflow: what it does, where you decide and
-  what is stored. Each loads the current method from the SQUAT service before it
-  acts;
-- `schemas/` — public project, round, and panel-dialogue import/export contracts.
+Already have projects, personas or past rounds? Ask your AI to bring them into
+SQUAT. You review the matches before anything is saved.
+[Importing & content packs](https://www.squat.pro/help/manual/importing.html)
+shows you how (sign in to read the manual). The file formats are in
+[`schemas/`](schemas).
 
-## Portable packages and migration
+## What's in this repository
 
-Record the project, persona and scenario matches and the rounds you plan to import.
-Check them against the [project migration schema](schemas/squat-project-migration.v1.schema.json).
-Your AI app can use the non-secret files you choose to share. A hosted
-connection alone cannot read a folder on your computer.
+- `skills/`: SQUAT's guided flows. Each one loads the current method from SQUAT
+  before it starts.
+- `.claude-plugin/`, `.codex-plugin/` and `.agents/`: what Claude, ChatGPT and
+  Codex need to install the plugin.
+- `.mcp.json`: the address your AI uses to connect to SQUAT.
+- `schemas/`: file formats for bringing in projects, rounds and panels.
+- `assets/`: the SQUAT icon.
 
-- **Past rounds.** Prepare one [round file](schemas/squat-round-import.v1.schema.json)
-  per round. Review the dates, persona and scenario matches, and method with
-  the operator. After approval, save a fresh `idempotencyKey` for each round
-  before calling `round_backfill`. Send the key and mapped fields, omitting
-  the file-only `format` field. If the reply is lost, call
-  `round_backfill_receipt_get` with that key. If the status is `saved`, stop.
-  If it is `no-receipt`, retry only with the same key and unchanged content.
-- **Interrupted panels.** Preserve the original records. The
-  [panel-dialogue schema](schemas/squat-panel-dialogue-import.v1.schema.json)
-  describes a recovery file for an open historical client-ID panel. Verify
-  the last confirmed turn and use `dialogue_import` with `action: "import_panel"`
-  and the current coordinator. Omit the file-only `format` field.
-  For newer rounds with server-assigned IDs, check `asOf` in `dialogue_get`.
-  Resume from the last turn SQUAT confirmed. A turn missing from that view
-  may still be saving. If you’re unsure whether it was saved, pause and
-  report it. Rerun a turn only after confirming it was never saved.
-  Never reconstruct missing turns from memory.
-- **Portable exports.** Use `export_request` with `profile: "portable"`.
-  The workspace owner downloads the finished export from the account page.
-
-## Files in hosted rounds
-
-Use a supported upload flow in your app or choose an existing project artifact.
-For a new artifact, the upload client reserves it with `file_upload_start`
-using `destination: "artifact"`, transfers the exact bytes and confirms the
-upload with `file_upload_finish`. Keep credentials and raw file bytes out of
-chat.
-
-For hosted artifacts up to 5 MiB, use `artifact_content_get`. For items over
-5 MiB and up to 25 MiB, call `artifact_resource_link_get` and then use
-authenticated `resources/read` on a host that can safely attach the content.
-If the intended participant cannot receive the exact file, pause or switch
-hosts. A link alone does not show that a participant saw the material.
-
-## Connection boundary
-
-The plugin connects over HTTPS to the SQUAT service at `api.squat.pro`.
-Your client supplies model inference. SQUAT hosts the workspace, methodology, squad, and ledger.
-
-## Compatibility
-
-The bundle is intentionally host-neutral. Rich card/resource rendering is used
-when the host supports it; the same MCP calls also return plain text so a
-Markdown-only host can follow the workflow. File and prompt attachments depend
-on the host’s capabilities.
-
-Do not place keys, credentials, browser sessions, or customer content in this
-repository or in prompts. Keep local configuration in the host's protected
-configuration area and use the service's normal authorization flow.
-
-SQUAT also exposes provider-neutral guided flows including `recruit`,
-`run-round`, `run-uat`, `run-panel`, `review`, `start`, `squad`, `steward`, `maintain`,
-`concierge`, `journey`, and `menu`. `run-round` asks whether you want a scored UAT round
-or a panel; `run-uat` goes straight to a scored round and `run-panel` straight to
-a panel. Hosts that do not surface named flows can still respond to a plain
-request such as *"interview me to build a tester persona."*
-
-## Support cases
-
-Support cases use the Server's live MCP contract. Read status and thread first;
-`support_case_close` can close an owned open, sent, triaged, or resolved case with one of the
-fixed reasons `solved-it-myself`, `no-longer-needed`, `filed-by-mistake`,
-`validated-resolved`, or `other`. Use `validated-resolved` when the requester
-has checked support's fix and confirms it works. The close remains a separately
-confirmed mutation. Duplicate and spam
-cases are refused, and an already-closed case is unchanged.
-If the close tool is absent from an existing task, reconnect the known SQUAT
-connection using the host's supported refresh path, or start a new task, then
-verify the refreshed inventory. A skill cannot expose a missing tool, and reply
-must never be used to simulate closure. If the tool remains absent, report the
-exact endpoint and state that closure is unavailable pending connector, server,
-or host diagnosis.
+Never put passwords, license keys or customer information in this repository or
+in a chat.
 
 ## Alternative: license key
 

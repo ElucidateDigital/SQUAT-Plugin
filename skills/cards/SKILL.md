@@ -2,8 +2,8 @@
 name: cards
 description: Show SQUAT workspaces, rounds, and results as visual cards (Markdown fallback for plain clients).
 metadata:
-  version: "0.56.3"
-  build: "20261222.3"
+  version: "0.56.4"
+  build: "20261227.1"
 ---
 
 # SQUAT cards

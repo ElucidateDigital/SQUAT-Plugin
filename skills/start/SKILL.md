@@ -2,8 +2,8 @@
 name: start
 description: SQUAT front door for workspace, project, squad, persona, scenario, and connection questions.
 metadata:
-  version: "0.56.3"
-  build: "20261222.3"
+  version: "0.56.4"
+  build: "20261227.1"
 ---
 
 # SQUAT front door

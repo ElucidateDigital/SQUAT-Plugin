@@ -2,8 +2,8 @@
 name: journey
 description: SQUAT wayfinding — see where you are in workspace setup, preparing a research round, or a panel round, and the next step.
 metadata:
-  version: "0.56.3"
-  build: "20261222.3"
+  version: "0.56.4"
+  build: "20261227.1"
 ---
 
 # SQUAT journey

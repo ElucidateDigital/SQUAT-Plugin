@@ -2,8 +2,8 @@
 name: run-uat
 description: SQUAT entry point for running a scored UAT round.
 metadata:
-  version: "0.56.3"
-  build: "20261222.3"
+  version: "0.56.4"
+  build: "20261227.1"
 ---
 
 # Run a scored UAT round
