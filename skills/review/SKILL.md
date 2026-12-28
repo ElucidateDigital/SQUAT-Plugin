@@ -2,8 +2,8 @@
 name: review
 description: SQUAT entry point for reviewing rounds, the ledger, summaries, reports, and findings.
 metadata:
-  version: "0.56.4"
-  build: "20261227.1"
+  version: "0.56.5"
+  build: "20261227.2"
 ---
 
 # Review SQUAT history

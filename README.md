@@ -80,25 +80,16 @@ The skills alone won’t connect your workspace.
 3. On **Account → Install**, choose **ChatGPT → Web**. Under **Step 2**, select **Download SQUAT skills**. In ChatGPT, open **Plugins → Add → Upload plugin archive**. Choose the file, select **Add plugin**, then **Install plugin**.
 4. In a new chat, type `@` to select **SQUAT skills**. Ask “Show my SQUAT workspaces and what I can do next.” Type `@` again, select **SQUAT** and send.
 
-### ChatGPT Work and Codex (desktop app, CLI and IDE)
+### ChatGPT Work and Codex (desktop app)
 
-For ChatGPT desktop, follow the steps above. The commands below are for Codex.
+Work and Codex are in the ChatGPT desktop app. To add SQUAT, follow the desktop
+steps above.
 
-- **Add SQUAT and sign in:** the SQUAT plugin, or SQUAT's address under MCP servers, then SQUAT's sign-in page.
-- **Guided flows and commands:** the plugin's skills: mention `@squat` in the desktop app, or list them with `/skills` in the CLI. Asking in plain words works too.
+- **Add SQUAT and sign in:** the SQUAT plugin, then SQUAT's sign-in page.
+- **Guided flows and commands:** the plugin's skills: mention `@squat`, or ask in plain words.
 - **Cards:** every card has a complete text version, so results read the same without cards.
 - **Testing your live product:** Codex's own browser, Chrome through the Chrome extension (`@Chrome`) for sites behind your login, or the Chrome DevTools MCP.
 - **Your files:** the folders on your computer that you allow.
-
-On the Install page, open **ChatGPT → Codex CLI or IDE extension?**
-
-For **Codex CLI**, unzip the Codex download and keep the `squat-plugin` folder
-in a permanent location. Replace `<path>` with its parent folder and run
-`codex plugin marketplace add <path>/squat-plugin` in a terminal. In Codex,
-open `/plugins`, install SQUAT and sign in. Start a new task.
-
-For the **IDE extension**, add `https://api.squat.pro/mcp` as an MCP server
-and sign in.
 
 ### Claude chat (claude.ai and the desktop app)
 

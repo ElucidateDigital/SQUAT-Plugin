@@ -2,8 +2,8 @@
 name: steward
 description: SQUAT entry point for an intent-based steward review of a live product.
 metadata:
-  version: "0.56.4"
-  build: "20261227.1"
+  version: "0.56.5"
+  build: "20261227.2"
 ---
 
 # Steward sweep

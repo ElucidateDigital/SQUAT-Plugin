@@ -1,10 +1,10 @@
 {
   "format": "squat-plugin-release@2",
-  "productVersion": "0.56.4",
-  "pluginBuild": "20261227.1",
+  "productVersion": "0.56.5",
+  "pluginBuild": "20261227.2",
   "repository": "ElucidateDigital/SQUAT-Plugin",
   "transports": [
     "http"
   ],
-  "exportHash": "c3807cede8a723fdbdf2dc7f588ccd20aff4d4317c40dd70390973fdad798411"
+  "exportHash": "f0921885f2d9ab978a853adc07c6b82583292f9f8f73c2d46ee5e3055e3f64bd"
 }

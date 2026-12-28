@@ -2,8 +2,8 @@
 name: squad
 description: "SQUAT entry point for managing the squad: members, roster, named line-ups, a project's default line-up, and persona learnings."
 metadata:
-  version: "0.56.4"
-  build: "20261227.1"
+  version: "0.56.5"
+  build: "20261227.2"
 ---
 
 # Manage the squad

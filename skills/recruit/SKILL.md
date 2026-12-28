@@ -2,8 +2,8 @@
 name: recruit
 description: SQUAT entry point for recruiting or importing a squad member persona.
 metadata:
-  version: "0.56.4"
-  build: "20261227.1"
+  version: "0.56.5"
+  build: "20261227.2"
 ---
 
 # Recruit a squad member
