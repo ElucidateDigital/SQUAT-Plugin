@@ -2,8 +2,8 @@
 name: menu
 description: SQUAT menu — your status and the moves that make sense next.
 metadata:
-  version: "0.56.5"
-  build: "20261227.2"
+  version: "0.56.6"
+  build: "20261229.1"
 ---
 
 # SQUAT menu

@@ -2,8 +2,8 @@
 name: concierge
 description: SQUAT entry point for multi-step setup, migration, import, recovery, artifact reuse, support, and troubleshooting.
 metadata:
-  version: "0.56.5"
-  build: "20261227.2"
+  version: "0.56.6"
+  build: "20261229.1"
 ---
 
 # SQUAT concierge
@@ -61,24 +61,15 @@ there.
   `artifact_resource_link_get` followed by authenticated `resources/read`
   on a host that can safely attach the file. Pause if the host cannot
   deliver the exact content.
-- **Resuming an interrupted round.** Keep the original files on the device.
-  Never paste a private journal or coordinator credentials into chat.
-  For an older open panel with client-assigned IDs, proceed only with
-  authorized access to the original portable transcript. Stop if its source
-  is uncertain or required evidence is missing. Verify the current coordinator
-  and check what SQUAT saved. Before the first import, stop unless the
-  transcript’s `roundId` and `expectedHead` match the round and its last
-  confirmed turn. Use `dialogue_import` with
-  `action: "import_panel"`, the original `roundId`, `importId`, `expectedHead`
-  and all `turns` in their original order. Supply the coordinator separately.
-  Omit the file-only `format` field. Only if the reply was lost, retry the
-  identical batch with the original ID and head. Never resend just part of it.
-  Verify the receipt and the last saved turn before continuing.
-  For newer rounds with server-assigned IDs, check `asOf` in
-  `dialogue_get`. A turn missing from that view may still be saving.
-  If you’re unsure whether a turn was saved, pause and report it.
-  Resume from the last turn SQUAT confirmed. Rerun a turn only after
-  confirming it was never saved. Never reconstruct turns from memory.
+- **Resuming an interrupted round.** Never paste coordinator credentials into
+  chat. On reconnect, reacquire the coordinator and check `asOf` in
+  `dialogue_get`: it is the last turn SQUAT confirmed. A turn missing from that
+  view may still be saving. If the last turn is missing and you still have its
+  exact unchanged request, retry it once with the same `idempotencyKey` or
+  `eventName`. If you’re unsure whether a turn was saved, pause and report it.
+  Continue with `dialogue_turns_record` from the last turn SQUAT confirmed.
+  Rerun a turn only after confirming it was never saved. Never reconstruct
+  turns from memory.
 - **Editing a scoring framework.** Done in conversation: the AI drafts the
   criteria and anchors, shows a preview, and saves only when you choose Save.
 - **Support cases.** It lists your newest support cases or opens one with its
@@ -163,7 +154,7 @@ hold), the AI calls `squat_help` and tells you what needs attention.
 `persona_get`, `content_pack_browse`, `content_pack_install`,
 `content_pack_revoke`, `round_readiness_get`, `round_backfill`,
 `round_backfill_receipt_get`, `artifact_content_get`, `artifact_resource_link_get`,
-`dialogue_get`, `dialogue_import`, `dialogue_turns_record`, `framework_save`,
+`dialogue_get`, `dialogue_turns_record`, `framework_save`,
 `framework_history`, `knowledge_resolve`, `scenario_usage_get`, `round_get`,
 `ledger_summary`, `round_delete`, `round_restore`, `export_request`,
 `trash_purge_prepare`, `trash_purge_authorize`, `trash_purge_status`,

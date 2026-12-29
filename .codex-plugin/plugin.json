@@ -1,6 +1,6 @@
 {
   "name": "squat",
-  "version": "0.56.5",
+  "version": "0.56.6",
   "description": "AI helps you research and test. SQUAT keeps it on track. See what your simulated customers choose, where they get stuck, and why. Know before you hit go with SQUAT.™",
   "homepage": "https://www.squat.pro",
   "author": {
@@ -20,7 +20,7 @@
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "websiteURL": "https://www.squat.pro",
-  "build": "20261227.2",
+  "build": "20261229.1",
   "interface": {
     "displayName": "SQUAT",
     "shortDescription": "Simulated testing & research",
