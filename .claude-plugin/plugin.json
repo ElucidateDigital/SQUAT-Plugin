@@ -1,13 +1,13 @@
 {
   "name": "squat",
-  "version": "0.56.8",
+  "version": "0.56.9",
   "description": "AI helps you research and test. SQUAT keeps it on track. See what your simulated customers choose, where they get stuck, and why. Know before you hit go with SQUAT.™",
   "author": {
     "name": "Elucidate Ventures LLC"
   },
   "homepage": "https://www.squat.pro",
   "displayName": "SQUAT",
-  "icon": "assets/squat-icon.png",
+  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.squat.pro/privacy",
   "repository": "https://github.com/ElucidateDigital/SQUAT-Plugin"
 }

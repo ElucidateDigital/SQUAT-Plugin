@@ -2,8 +2,8 @@
 name: run-round
 description: SQUAT entry point for running a UAT or qualitative panel round.
 metadata:
-  version: "0.56.8"
-  build: "20261230.1"
+  version: "0.56.9"
+  build: "20261230.2"
 ---
 
 # Run a round

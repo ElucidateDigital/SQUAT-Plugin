@@ -2,8 +2,8 @@
 name: concierge
 description: SQUAT entry point for multi-step setup, migration, import, recovery, artifact reuse, support, and troubleshooting.
 metadata:
-  version: "0.56.8"
-  build: "20261230.1"
+  version: "0.56.9"
+  build: "20261230.2"
 ---
 
 # SQUAT concierge
