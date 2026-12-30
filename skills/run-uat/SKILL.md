@@ -2,8 +2,8 @@
 name: run-uat
 description: SQUAT entry point for running a scored UAT round.
 metadata:
-  version: "0.56.6"
-  build: "20261229.1"
+  version: "0.56.8"
+  build: "20261230.1"
 ---
 
 # Run a scored UAT round
@@ -59,7 +59,7 @@ The tester chooses its own next action from the real screen. The tester's reques
 
 - A status: **pass**, **fail**, **blocked**, or **inconsistent** (needs a rerun before it counts as a regression).
 - On a fail, a cause: the product, the test design, or the testing setup.
-- Depending on your plan and framework, findings with a severity from S0 to S3, each citing the turns that show it, and scores against your framework.
+- Depending on your workspace and framework, findings with a severity from S0 to S3, each citing the turns that show it, and scores against your framework.
 
 Findings on results caused by the testing setup go to a separate **Set aside from product findings** queue instead of your issues. You review that queue, and a finding set aside by mistake can move into your issues with its history intact.
 

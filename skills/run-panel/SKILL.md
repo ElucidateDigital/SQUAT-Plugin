@@ -2,8 +2,8 @@
 name: run-panel
 description: SQUAT entry point for running a qualitative panel round, such as a design panel.
 metadata:
-  version: "0.56.6"
-  build: "20261229.1"
+  version: "0.56.8"
+  build: "20261230.1"
 ---
 
 # Run a panel

@@ -2,8 +2,8 @@
 name: concierge
 description: SQUAT entry point for multi-step setup, migration, import, recovery, artifact reuse, support, and troubleshooting.
 metadata:
-  version: "0.56.6"
-  build: "20261229.1"
+  version: "0.56.8"
+  build: "20261230.1"
 ---
 
 # SQUAT concierge
@@ -30,12 +30,12 @@ there.
 
 - **First-time setup.** Project first: the product you're testing, its target
   and context, then scenarios, then squad members and a squad, then a first
-  round. It offers the free SQUAT tutorial pack for a practice round.
+  round. It offers the SQUAT tutorial pack for a practice round.
 - **Finishing a project's setup.** It drafts each missing setup item from your
   own material, shows you the draft, and saves it only after you approve that
   item.
 - **Content packs.** Browse ready-made packs, install or update one, turn one
-  off, or add the free avatar pack.
+  off, or add the avatar pack.
 - **Bringing in what you already have.** A persona document goes through the
   recruiting import. Past rounds are added to your ledger with their original
   dates, after each old persona and scenario is matched to one in SQUAT.

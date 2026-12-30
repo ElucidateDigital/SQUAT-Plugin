@@ -2,8 +2,8 @@
 name: start
 description: SQUAT front door for workspace, project, squad, persona, scenario, and connection questions.
 metadata:
-  version: "0.56.6"
-  build: "20261229.1"
+  version: "0.56.8"
+  build: "20261230.1"
 ---
 
 # SQUAT front door
@@ -42,7 +42,7 @@ helps tell two records apart.
 - **Follows a simple build order**, and lets you jump to any step:
   1. Set up your product: create the project and record its target and core
      features. In an empty workspace you can also try a practice round with
-     the free SQUAT tutorial pack.
+     the SQUAT tutorial pack.
   2. Add a scenario: describe one or import a starter.
   3. Recruit or assemble the squad from existing personas, new interviews, or
      both.
@@ -55,8 +55,7 @@ helps tell two records apart.
   stands, whether a scenario has reached any testers, whether a round is open
   or complete, whether a proposed panel is ready. These are reads only.
 - **Imports templates** (personas, scenarios, scoring frameworks) as new
-  version-1 copies in your workspace. If your plan doesn't include a template,
-  it tells you which plan does.
+  version-1 copies in your workspace.
 - **Offers a concept interview** as an optional move when your goal is first
   impressions, onboarding, trial intent, concept understanding or early
   usability.
@@ -87,7 +86,7 @@ helps tell two records apart.
 - **A custom scoring framework.** The AI drafts it, shows a preview, and saves
   only when you choose Save. Saving creates a new version; earlier rounds keep
   the version they used. Owners and admins only.
-- **Installing a content pack**, including the free tutorial pack. An owner or
+- **Installing a content pack**, including the tutorial pack. An owner or
   admin approves the exact pack version first.
 - **Recording an issue decision or status.** Owners and admins only; deeper
   review and triage live in the `review` skill.
